@@ -370,6 +370,98 @@
       100% { filter: grayscale(.92) contrast(1.1) brightness(.65); }
     }
 
+
+    /* ---------- LATEST SINGLE ---------- */
+
+    .latest-single {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 12;
+      width: min(260px, 24vw);
+      min-width: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transform: translate(-50%, -50%);
+      padding: 28px 30px 25px;
+      color: rgba(255,255,255,.84);
+      background: radial-gradient(ellipse at center, rgba(5,5,5,.90) 0%, rgba(5,5,5,.72) 48%, rgba(5,5,5,0) 78%);
+      transition: opacity .9s ease, transform .9s var(--ease), filter .9s ease;
+      pointer-events: auto;
+    }
+
+    .latest-kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 7px;
+      font-weight: 300;
+      letter-spacing: .24em;
+      color: rgba(255,255,255,.40);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .latest-title {
+      margin-top: 8px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(28px, 2.5vw, 42px);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: .025em;
+      color: rgba(255,255,255,.90);
+      text-shadow: 0 0 10px rgba(255,255,255,.08);
+    }
+
+    .latest-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 17px;
+    }
+
+    .latest-links a {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.50);
+      font-size: 17px;
+      text-decoration: none;
+      border-radius: 50%;
+      transition: color .32s ease, transform .32s var(--ease), background .32s ease;
+    }
+
+    .latest-links a:hover,
+    .latest-links a:focus-visible {
+      color: #fff;
+      background: rgba(255,255,255,.045);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .ytmusic-mark {
+      position: relative;
+      width: 17px;
+      height: 17px;
+      display: block;
+      border: 1.15px solid currentColor;
+      border-radius: 50%;
+    }
+
+    .ytmusic-mark::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 4px;
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid currentColor;
+    }
+
     /* PLAY / MUTE / PAUSE as visual states */
     body[data-mode="mute"] .fragment {
       color: #777;
@@ -389,6 +481,12 @@
       opacity: .075;
       pointer-events: none;
       transform: scale(.985);
+    }
+
+    body[data-mode="pause"] .latest-single {
+      opacity: .11;
+      pointer-events: none;
+      filter: grayscale(1);
     }
 
     body[data-mode="pause"] .text-field {
@@ -485,7 +583,8 @@
     }
 
     body.is-transforming .memory,
-    body.is-transforming .click-hint {
+    body.is-transforming .click-hint,
+    body.is-transforming .latest-single {
       opacity: 0 !important;
       transition: opacity 1s ease !important;
       pointer-events: none !important;
@@ -610,7 +709,7 @@
     .memory:nth-of-type(2) { --x: 38vw; --y: 8vh;  --w: 26vw; }
     .memory:nth-of-type(3) { --x: 73vw; --y: 17vh; --w: 18vw; }
     .memory:nth-of-type(4) { --x: 16vw; --y: 42vh; --w: 23vw; }
-    .memory:nth-of-type(5) { --x: 48vw; --y: 36vh; --w: 18vw; }
+    .memory:nth-of-type(5) { --x: 45vw; --y: 30vh; --w: 16vw; }
     .memory:nth-of-type(6) { --x: 72vw; --y: 49vh; --w: 22vw; }
     .memory:nth-of-type(7) { --x: 5vw;  --y: 70vh; --w: 16vw; }
     .memory:nth-of-type(8) { --x: 31vw; --y: 67vh; --w: 25vw; }
@@ -647,8 +746,35 @@
       }
 
       .installation {
-        height: 132svh;
-        min-height: 900px;
+        height: 150svh;
+        min-height: 980px;
+      }
+
+      .latest-single {
+        top: 50svh;
+        width: min(246px, 72vw);
+        min-width: 0;
+        padding: 25px 26px 23px;
+      }
+
+      .latest-kicker {
+        font-size: 6px;
+      }
+
+      .latest-title {
+        margin-top: 7px;
+        font-size: clamp(30px, 10vw, 40px);
+      }
+
+      .latest-links {
+        gap: 18px;
+        margin-top: 15px;
+      }
+
+      .latest-links a {
+        width: 30px;
+        height: 30px;
+        font-size: 17px;
       }
 
       .fragment {
@@ -670,13 +796,13 @@
 
       .memory:nth-of-type(1) { --x: 5vw;  --y: 10svh; --mw: 42vw; }
       .memory:nth-of-type(2) { --x: 51vw; --y: 16svh; --mw: 44vw; }
-      .memory:nth-of-type(3) { --x: 10vw; --y: 34svh; --mw: 36vw; }
-      .memory:nth-of-type(4) { --x: 48vw; --y: 41svh; --mw: 47vw; }
-      .memory:nth-of-type(5) { --x: 4vw;  --y: 59svh; --mw: 44vw; }
-      .memory:nth-of-type(6) { --x: 54vw; --y: 65svh; --mw: 39vw; }
-      .memory:nth-of-type(7) { --x: 10vw; --y: 83svh; --mw: 35vw; }
-      .memory:nth-of-type(8) { --x: 42vw; --y: 91svh; --mw: 52vw; }
-      .memory:nth-of-type(9) { --x: 18vw; --y: 111svh; --mw: 47vw; }
+      .memory:nth-of-type(3) { --x: 10vw; --y: 32svh; --mw: 36vw; }
+      .memory:nth-of-type(4) { --x: 48vw; --y: 59svh; --mw: 47vw; }
+      .memory:nth-of-type(5) { --x: 4vw;  --y: 76svh; --mw: 44vw; }
+      .memory:nth-of-type(6) { --x: 54vw; --y: 82svh; --mw: 39vw; }
+      .memory:nth-of-type(7) { --x: 10vw; --y: 100svh; --mw: 35vw; }
+      .memory:nth-of-type(8) { --x: 42vw; --y: 108svh; --mw: 52vw; }
+      .memory:nth-of-type(9) { --x: 18vw; --y: 128svh; --mw: 47vw; }
 
       .memory-index {
         display: none;
@@ -760,6 +886,25 @@
   <main class="installation" id="installation" aria-label="Audiovisual installation">
     <div class="text-field" id="textField" aria-hidden="true"></div>
 
+    <section class="latest-single" aria-label="Latest single: Border">
+      <div class="latest-kicker">LATEST SINGLE</div>
+      <div class="latest-title">Border</div>
+      <nav class="latest-links" aria-label="Listen to Border">
+        <a href="https://music.apple.com/jp/album/border-single/6798487169?l=en-US" target="_blank" rel="noopener noreferrer" aria-label="Listen to Border on Apple Music" title="Apple Music">
+          <i class="fa-brands fa-apple" aria-hidden="true"></i>
+        </a>
+        <a href="https://open.spotify.com/intl-ja/album/4vnHi4VNrakXASsNdlYITr" target="_blank" rel="noopener noreferrer" aria-label="Listen to Border on Spotify" title="Spotify">
+          <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+        </a>
+        <a href="https://music.youtube.com/playlist?list=OLAK5uy_lNu-J4ACav5N6ZyTjy1H2HZ0DoqPhZ6Ic&amp;si=Xhvi7_V7HlkpMLOd" target="_blank" rel="noopener noreferrer" aria-label="Listen to Border on YouTube Music" title="YouTube Music">
+          <span class="ytmusic-mark" aria-hidden="true"></span>
+        </a>
+        <a href="https://sabsaniks.bandcamp.com/album/border" target="_blank" rel="noopener noreferrer" aria-label="Listen to Border on Bandcamp" title="Bandcamp">
+          <i class="fa-brands fa-bandcamp" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </section>
+
     <button class="memory" type="button" data-video="dMD9n1MM85M" data-index="01" aria-label="Play memory 01">
       <img src="https://i.ytimg.com/vi/dMD9n1MM85M/maxresdefault.jpg" alt="" decoding="async">
       <span class="memory-index">01</span>
@@ -806,10 +951,10 @@
     </button>
 
     <span class="click-hint" style="--cx:26vw;--cy:27vh;--mcx:39vw;--mcy:28svh;">CLICK ME</span>
-    <span class="click-hint" style="--cx:67vw;--cy:29vh;--mcx:56vw;--mcy:52svh;">CLICK ME</span>
-    <span class="click-hint" style="--cx:43vw;--cy:61vh;--mcx:8vw;--mcy:76svh;">CLICK ME</span>
-    <span class="click-hint" style="--cx:82vw;--cy:70vh;--mcx:67vw;--mcy:103svh;">CLICK ME</span>
-    <span class="click-hint" style="--cx:58vw;--cy:88vh;--mcx:20vw;--mcy:123svh;">CLICK ME</span>
+    <span class="click-hint" style="--cx:67vw;--cy:29vh;--mcx:56vw;--mcy:69svh;">CLICK ME</span>
+    <span class="click-hint" style="--cx:43vw;--cy:61vh;--mcx:8vw;--mcy:92svh;">CLICK ME</span>
+    <span class="click-hint" style="--cx:82vw;--cy:70vh;--mcx:67vw;--mcy:121svh;">CLICK ME</span>
+    <span class="click-hint" style="--cx:58vw;--cy:88vh;--mcx:20vw;--mcy:142svh;">CLICK ME</span>
   </main>
 
   <div class="mode-switch" role="group" aria-label="Installation mode">
